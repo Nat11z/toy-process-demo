@@ -1,63 +1,73 @@
-# 我们的流程 · 毛绒玩具（静态复刻版）
+# 我们的流程 · 毛绒玩具（自有配色版）
 
 一个可直接双击打开的静态页面：把「毛绒玩具从创意到量产」的四个步骤做成一页流程说明。
-版式、配色、动效沿用原模板，品牌与联系方式等可识别信息已全部替换。
+版式框架学自现成模板，**配色、配图、文案已全部换成自用版本**。
 
 ## 怎么用
 
-- **直接看**：双击 `index.html`（或 `[预览网站.bat](预览网站.bat)`），无需服务器、无需联网。
+- **直接看**：双击 `index.html`（或 `预览网站.bat`），无需服务器、无需联网。
 - **放到线上**：整个文件夹丢到任意静态空间（Nginx / OSS / Vercel / GitHub Pages 均可），
-  因为资源全是相对路径，放在根目录或子目录都能正常显示。
+  资源全是相对路径，放根目录或子目录都能正常显示。
+
+## 当前配色
+
+| 位置 | 颜色 |
+| --- | --- |
+| 页面底色 | 深墨青 `#07202c` |
+| 流程大卡片 | 青蓝 `#0f5568` |
+| 「我们的流程」横幅 | 品牌红 `#c8102e` |
+| 最小起订量文字块 | 深青 `#0c3a4a` |
+| 页头 | 浅灰 `#f4f6f8` |
+| 按钮 / 导航选中 | 品牌红 `#c8102e` |
+
+配色全部写在 `index.html` 的 `<style id="tv-reskin">` 里，改色只动这一段就行。
 
 ## 页面结构
 
 ```
-index.html      唯一页面（HTML + 全部文案）
+index.html      唯一页面（HTML + 全部文案 + 自定义皮肤样式）
 assets/
-  style.css     页面样式（Elementor 导出的合并样式表）
-  logo.svg      站点 logo（也用作 favicon）
-  app.js        原模板前端脚本（菜单、动效、轮播初始化）
+  style.css           模板原始样式表（Elementor 合并样式）
+  logo.svg            站点 logo，同时是 favicon
+  app.js              前端脚本（菜单 / 动效）
   jquery.min.js / swiper.min.js / hooks.min.js / i18n.min.js
   text-editor.min.js / background-*.min.js
-  step-1-idea.webp      第 1 步配图（香蕉 900×736）
-  step-2-design.webp    第 2 步配图（刺猬 900×556）
-  step-3-sample.webp    第 3 步配图（兔子 755×900）
-  step-4-production.webp 第 4 步配图（章鱼 806×900）
-  deco-bear.webp        页头装饰（蓝熊）
-  cert-*.png / cert-*.webp / cert-*.jpg   认证标志
-  Sustainability-bg_*.svg                 背景装饰
-  Montserrat-*.ttf                        字体
+  step-1.jpg .. step-4.jpg   四步流程配图（自有产品图）
+  deco.jpg                   页头右下装饰图
+  sample-1.jpg .. sample-4.jpg  底部示例图
+  Sustainability-bg_*.svg    横幅 / 文字块的背景形状（已改色）
+  Montserrat-*.ttf           字体
 ```
 
-## 已做的脱敏处理
+## 这一版改了什么
 
-| 原内容 | 现在 |
+| 项目 | 处理 |
 | --- | --- |
-| 品牌名 / 站点 logo | 换成「玩具网页示例」文字 Logo（SVG 笑脸标记） |
-| 域名、canonical、og:url | 全部移除；站内链接改为 `#` 或 `index.html` |
-| 邮箱 | `service@example.com` |
-| 电话 | `tel:00000000000`（数字位补 0） |
-| WhatsApp 图标与链接 | 已删除 |
-| 社交账号（Facebook / Instagram / LinkedIn） | 已删除 |
-| 建站公司 Logo 与署名链接 | 已删除 |
-| 客户产品案例轮播（图内是客户品牌） | 已移除 |
-| Google Analytics / Ads / Meta Pixel / LinkedIn 埋点 | 已删除 |
-| CookieYes 弹窗与脚本 | 已删除 |
-| 英文残留（第 4 步、页脚、导航） | 已翻译为中文 |
-
-保留的只有行业资质标志（GRS / SMETA / Intertek / amfori）和流程配图 —— 这两类是「工厂能力」的展示，不含公司身份信息。
+| 品牌名 / 原站 logo | 换成「玩具网页示例」文字 Logo（SVG 笑脸标记） |
+| 域名、canonical、og 标签 | 全部移除，站内链接改 `#` |
+| 邮箱 / 电话 | `service@example.com` / `tel:00000000000` |
+| WhatsApp、社交账号、建站公司署名 | 已删除 |
+| 客户品牌案例轮播 | 已移除 |
+| GA / Ads / Meta Pixel / LinkedIn 埋点 | 已删除 |
+| CookieYes 弹窗 | 已删除 |
+| **四步中间的四个吉祥物（香蕉/刺猬/兔子/章鱼）** | 换成自有产品图 |
+| **页头蓝熊装饰** | 换成自有产品图 |
+| **底部 GRS / SMETA / Intertek / amfori 认证标志** | 换成四张产品示例图 |
+| **原文里的价格与费用表述** | 已删除（不再出现 EXW / 到岸价 / 成本预估等字眼） |
+| **页脚法规类词条**（使用条款、反奴役声明、保密协议…） | 换成中性中文导航 |
+| 整页配色 | 绿粉蓝 → 深墨青 + 品牌红 |
 
 ## 想改内容时
 
-- **换 Logo**：`assets/logo.svg` 覆盖即可（同时是 favicon）；页头文字 Logo 在 `index.html` 里搜 `tv-logo`。
-- **换配图**：直接覆盖 `assets/` 下同名文件即可（`step-1-idea.webp` … `step-4-production.webp`），
-  建议按原比例出图：900×736 / 900×556 / 755×900 / 806×900。
-- **改文案**：`index.html` 里搜中文即可，都是普通文本节点。
-- **改配色**：`assets/style.css` 末尾有 `#tv-patch` 之前的主题变量；页面主色为绿 `#8dc63f`、粉 `#e6007e`、蓝 `#00a0e9`。
+- **换 Logo**：覆盖 `assets/logo.svg`（同时是 favicon）；页头文字 Logo 在 `index.html` 里搜 `tv-logo`。
+- **换配图**：直接覆盖同名文件，四步图建议尺寸 456×386 / 436×346 / 508×554 / 350×376，
+  底部示例图 260×260 方图，页头装饰 408×318。
+- **改文案**：`index.html` 里搜中文，都是普通文本节点。
+- **改配色**：搜 `tv-reskin`，把里面几个色值替换掉即可。
 
-> 提示：这个页面自带一套 Elementor 类名，如果并进别的站点，建议放在独立目录或 iframe 里，避免样式互相影响。
+> 提示：页面自带一套 Elementor 类名，并进别的站点时建议放独立目录或用 iframe，避免样式互相影响。
 
 ## 说明
 
-- 本页是对某英国毛绒玩具厂「Our Process」页面的版式复刻，仅作模板用途；正式上线前请替换为自己的配图与文案。
 - 页面里所有链接都是 `#`（单页演示），表单未接后端。
+- 配图目前是占位用的产品图，正式对外前按自己的产品替换一遍即可。
